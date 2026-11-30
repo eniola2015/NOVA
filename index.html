@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaPhone Store</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fb;
+      color: #17202a;
+      line-height: 1.5;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e0e6ef;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0f4c81;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #34495e;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    nav a:hover {
+      color: #0f4c81;
+    }
+
+    section {
+      padding: 58px 7%;
+    }
+
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(280px, 0.9fr);
+      gap: 44px;
+      align-items: center;
+      background:
+        linear-gradient(115deg, rgba(15, 76, 129, 0.92), rgba(18, 33, 49, 0.82)),
+        url("https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+
+    .hero h1 {
+      max-width: 720px;
+      font-size: clamp(2.4rem, 5vw, 5.1rem);
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: #dce8f4;
+      font-size: 1.08rem;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      background: #21d19f;
+      color: #08251d;
+      padding: 13px 18px;
+      min-height: 46px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 900;
+      font: inherit;
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+    }
+
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      width: min(310px, 78vw);
+      aspect-ratio: 9 / 18;
+      border-radius: 36px;
+      padding: 13px;
+      background: #111820;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      position: relative;
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: 50%;
+      width: 88px;
+      height: 22px;
+      transform: translateX(-50%);
+      background: #111820;
+      border-radius: 0 0 16px 16px;
+      z-index: 2;
+    }
+
+    .screen {
+      height: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 20%, #21d19f 0 12%, transparent 34%),
+        radial-gradient(circle at 80% 10%, #ffcc4d 0 8%, transparent 30%),
+        linear-gradient(150deg, #0f4c81 0%, #16293b 52%, #10151d 100%);
+      padding: 48px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: white;
+    }
+
+    .screen h2 {
+      font-size: 1.6rem;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .app {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      backdrop-filter: blur(5px);
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 3vw, 2.7rem);
+    }
+
+    .models {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .model-card,
+    .feature,
+    .builder-panel {
+      background: #ffffff;
+      border: 1px solid #e0e6ef;
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(31, 42, 55, 0.08);
+    }
+
+    .model-card {
+      padding: 20px;
+    }
+
+    .mini-phone {
+      width: 120px;
+      aspect-ratio: 9 / 18;
+      border-radius: 24px;
+      background: var(--phone-color);
+      margin: 0 auto 18px;
+      padding: 9px;
+      box-shadow: inset 0 -14px rgba(0, 0, 0, 0.18);
+    }
+
+    .mini-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 17px;
+      background: linear-gradient(150deg, #eaf2ff, #9ac7ff);
+      border: 5px solid rgba(0, 0, 0, 0.16);
+    }
+
+    .model-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .spec {
+      color: #607080;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .price {
+      color: #0f4c81;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .builder {
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.95fr) minmax(280px, 1.05fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .builder-panel {
+      padding: 22px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: 900;
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 12px;
+      font: inherit;
+      background: white;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      outline: 1px solid #cbd5e1;
+      cursor: pointer;
+      background: var(--color);
+    }
+
+    .swatch.active {
+      outline: 3px solid #0f4c81;
+    }
+
+    .summary {
+      margin-top: 18px;
+      background: #17202a;
+      color: white;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .summary strong {
+      color: #21d19f;
+      font-size: 1.5rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .feature {
+      padding: 20px;
+      min-height: 150px;
+    }
+
+    .feature span {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      display: inline-grid;
+      place-items: center;
+      background: #0f4c81;
+      color: white;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    #formStatus {
+      margin-top: 14px;
+      font-weight: 800;
+      color: #0f4c81;
+    }
+
+    footer {
+      background: #111820;
+      color: #d6dee8;
+      padding: 28px 7%;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      header,
+      footer,
+      .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero,
+      .builder {
+        grid-template-columns: 1fr;
+      }
+
+      .models {
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+      }
+
+      .features {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      header {
+        position: static;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .models,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .price-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">NovaPhone</div>
+    <nav aria-label="Main navigation">
+      <a href="#models">Models</a>
+      <a href="#builder">Build</a>
+      <a href="#features">Features</a>
+      <a href="#order">Order</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>A smarter phone for everyday life.</h1>
+        <p>Meet NovaPhone X, a fast, bright, long-lasting smartphone with a pro camera, clean design, and all-day battery power.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#models">Shop Phones</a>
+          <a class="btn secondary" href="#builder">Customize Yours</a>
+        </div>
+      </div>
+
+      <div class="phone-stage" aria-label="Phone preview">
+        <div class="phone" id="phonePreview">
+          <div class="screen">
+            <div>
+              <p>9:41</p>
+              <h2>Nova OS</h2>
+            </div>
+            <div class="app-grid">
+              <div class="app">C</div>
+              <div class="app">M</div>
+              <div class="app">P</div>
+              <div class="app">S</div>
+              <div class="app">N</div>
+              <div class="app">V</div>
+              <div class="app">G</div>
+              <div class="app">A</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="models">
+      <div class="section-title">
+        <div>
+          <h2>Choose Your Phone</h2>
+          <p>Compare three models built for school, work, photos, gaming, and streaming.</p>
+        </div>
+      </div>
+
+      <div class="models">
+        <article class="model-card">
+          <div class="mini-phone" style="--phone-color:#334155"><div class="mini-screen"></div></div>
+          <h3>NovaPhone Lite</h3>
+          <p class="spec">6.1 inch display | 128GB | Dual camera</p>
+          <p>Lightweight, reliable, and perfect for everyday calls, apps, and videos.</p>
+          <div class="price-row">
+            <span class="price">$499</span>
+            <a class="btn" href="#order">Order</a>
+          </div>
+        </article>
+
+        <article class="model-card">
+          <div class="mini-phone" style="--phone-color:#0f4c81"><div class="mini-screen"></div></div>
+          <h3>NovaPhone X</h3>
+          <p class="spec">6.5 inch display | 256GB | Pro camera</p>
+          <p>Fast processor, brighter screen, smooth gaming, and advanced night photos.</p>
+          <div class="price-row">
+            <span class="price">$799</span>
+            <a class="btn" href="#order">Order</a>
+          </div>
+        </article>
+
+        <article class="model-card">
+          <div class="mini-phone" style="--phone-color:#7c3aed"><div class="mini-screen"></div></div>
+          <h3>NovaPhone Max</h3>
+          <p class="spec">6.9 inch display | 512GB | 3-lens camera</p>
+          <p>Big battery, huge screen, premium camera zoom, and extra storage for creators.</p>
+          <div class="price-row">
+            <span class="price">$999</span>
+            <a class="btn" href="#order">Order</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="builder" id="builder">
+      <div class="builder-panel">
+        <h2>Build Your Phone</h2>
+        <label for="model">Model</label>
+        <select id="model">
+          <option value="499">NovaPhone Lite</option>
+          <option value="799" selected>NovaPhone X</option>
+          <option value="999">NovaPhone Max</option>
+        </select>
+
+        <label for="storage">Storage</label>
+        <select id="storage">
+          <option value="0">128GB</option>
+          <option value="100" selected>256GB</option>
+          <option value="250">512GB</option>
+          <option value="400">1TB</option>
+        </select>
+
+        <label>Color</label>
+        <div class="swatches" aria-label="Phone color options">
+          <button class="swatch active" type="button" style="--color:#0f4c81" data-color="#0f4c81" aria-label="Ocean blue"></button>
+          <button class="swatch" type="button" style="--color:#111820" data-color="#111820" aria-label="Graphite black"></button>
+          <button class="swatch" type="button" style="--color:#e8eef4" data-color="#e8eef4" aria-label="Silver white"></button>
+          <button class="swatch" type="button" style="--color:#7c3aed" data-color="#7c3aed" aria-label="Violet"></button>
+        </div>
+
+        <div class="summary">
+          Estimated total<br />
+          <strong id="totalPrice">$899</strong>
+        </div>
+      </div>
+
+      <form class="builder-panel" id="order">
+        <h2>Reserve a Phone</h2>
+        <label for="name">Full name</label>
+        <input id="name" type="text" placeholder="Your name" required />
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required />
+
+        <label for="pickup">Pickup option</label>
+        <select id="pickup">
+          <option>Pickup in store</option>
+          <option>Ship to my address</option>
+          <option>Call me first</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Ask about cases, chargers, or trade-in value."></textarea>
+
+        <button class="btn" type="submit">Send Reservation</button>
+        <p id="formStatus" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="features">
+      <div class="section-title">
+        <div>
+          <h2>Phone Features</h2>
+          <p>Simple tools that make the phone feel fast, useful, and fun.</p>
+        </div>
+      </div>
+
+      <div class="features">
+        <article class="feature"><span>1</span><h3>Pro Camera</h3><p>Capture clear photos, smooth video, and bright night shots.</p></article>
+        <article class="feature"><span>2</span><h3>All-Day Battery</h3><p>Stream, text, browse, and play with dependable battery life.</p></article>
+        <article class="feature"><span>3</span><h3>Fast Display</h3><p>Enjoy a sharp screen with smooth scrolling and vivid color.</p></article>
+        <article class="feature"><span>4</span><h3>Secure Unlock</h3><p>Unlock quickly with face scan, passcode, or fingerprint security.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>NovaPhone Store</strong> | Smart phones, accessories, and support</p>
+    <p>Call: (555) 010-2026 | Open Monday-Saturday</p>
+  </footer>
+
+  <script>
+    const model = document.getElementById("model");
+    const storage = document.getElementById("storage");
+    const totalPrice = document.getElementById("totalPrice");
+    const phonePreview = document.getElementById("phonePreview");
+    const swatches = document.querySelectorAll(".swatch");
+
+    function updatePrice() {
+      const modelPrice = Number(model.value);
+      const storagePrice = Number(storage.value);
+      totalPrice.textContent = (modelPrice + storagePrice).toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0
+      });
+    }
+
+    model.addEventListener("change", updatePrice);
+    storage.addEventListener("change", updatePrice);
+
+    swatches.forEach((swatch) => {
+      swatch.addEventListener("click", () => {
+        swatches.forEach((item) => item.classList.remove("active"));
+        swatch.classList.add("active");
+        phonePreview.style.background = swatch.dataset.color;
+      });
+    });
+
+    document.getElementById("order").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.getElementById("formStatus").textContent =
+        "Thanks. Your NovaPhone reservation is ready to send.";
+      event.target.reset();
+      updatePrice();
+    });
+
+    updatePrice();
+  </script>
+</body>
+</html>
